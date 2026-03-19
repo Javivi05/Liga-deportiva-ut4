@@ -1,0 +1,189 @@
+<div class="container-fluid mt-4"> 
+    <section>
+        <h3>Gestionar Partidos</h3>
+        <button class="btn btn-success mb-3" (click)="crearPartido()">Crear Partido</button>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Jornada</th>
+                        <th>Deporte</th>
+                        <th>Local</th>
+                        <th>Visitante</th>
+                        <th>Resultado</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let partido of partidos">
+                        <td>{{ partido.jornada }}</td>
+                        <td>{{ partido.deporte }}</td>
+                        <td>{{ partido.equipoLocal }}</td>
+                        <td>{{ partido.equipoVisitante }}</td>
+                        <td>{{formatearResultado(partido)}}</td>
+                        <td>
+                            <span class="badge" [ngClass]="{
+                                'bg-success': partido.estado === 'finalizado',
+                                'bg-warning': partido.estado === 'pendiente',
+                                'bg-info': partido.estado === 'en_curso'
+                            }">{{ partido.estado }}</span>
+                        </td>
+                        <td>{{ partido.fecha }}</td>
+                        <td>
+                            <button class="btn btn-sm btn-warning me-2" (click)="abrirModalEditarPartido(partido)">Editar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!--Modal de crear partido-->
+    <div class="modal fade" id="modalCrearPartido" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Crear Nuevo Partido</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="formCrearPartido">
+                    <div class="mb-3">
+                        <label class="form-label">Deporte</label>
+                        <select class="form-select" formControlName="deporte" (change)="onDeporteChange()">
+                            <option value="">Seleccione un deporte</option>
+                            <option value="Fútbol">Fútbol</option>
+                            <option value="Baloncesto">Baloncesto</option>
+                            <option value="Tenis">Tenis</option>
+                            <option value="Balonmano">Balonmano</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Equipo Local</label>
+                        <select class="form-select" formControlName="equipoLocal">
+                            <option value="">Seleccione equipo local</option>
+                            <option *ngFor="let equipo of equiposFiltrados" [value]="equipo.equipo">
+                                {{ equipo.equipo }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Equipo Visitante</label>
+                        <select class="form-select" formControlName="equipoVisitante">
+                            <option value="">Seleccione equipo visitante</option>
+                            <option *ngFor="let equipo of equiposFiltrados" [value]="equipo.equipo">
+                                {{ equipo.equipo }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Árbitro</label>
+                        <select class="form-select" formControlName="arbitroId">
+                            <option value="">Seleccione árbitro</option>
+                            <option *ngFor="let arbitro of arbitrosFiltrados" [value]="arbitro._id">
+                                {{ arbitro.usuario }} ({{ arbitro.datosArbitro.deporte }})
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Jornada</label>
+                        <input type="number" class="form-control" formControlName="jornada" min="1">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fecha</label>
+                        <input type="date" class="form-control" formControlName="fecha">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Ubicación</label>
+                        <input type="text" class="form-control" formControlName="ubicacion" placeholder="Ej: Estadio Municipal">
+                    </div>
+                </form>
+            </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" (click)="submitCrearPartido()" [disabled]="!formCrearPartido.valid">Crear Partido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Modal editar partido-->
+    <div class="modal fade" id="modalEditarPartido" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Partido</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="formEditarPartido">
+                    <div class="mb-3">
+                        <label class="form-label">Jornada</label>
+                        <input type="number" class="form-control" formControlName="jornada" min="1">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fecha</label>
+                        <input type="date" class="form-control" formControlName="fecha">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Ubicación</label>
+                        <input type="text" class="form-control" formControlName="ubicacion">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Árbitro</label>
+                        <select class="form-select" formControlName="arbitroId">
+                            <option *ngFor="let arbitro of arbitros" [value]="arbitro._id">
+                                {{ arbitro.usuario }} ({{ arbitro.datosArbitro.deporte }})
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Estado</label>
+                        <select class="form-select" formControlName="estado">
+                            <option value="pendiente">Pendiente</option>
+                            <option value="en_curso">En Curso</option>
+                            <option value="finalizado">Finalizado</option>
+                        </select>
+                    </div>
+
+                    <!-- Resultado para Tenis-->
+                    <div class="mb-3" *ngIf="partidoSeleccionado?.deporte === 'Tenis'">
+                        <label class="form-label">Resultado (ej: 6-2 6-3)</label>
+                        <input type="text" class="form-control" formControlName="resultadoTenis" placeholder="6-2 6-3">
+                    </div>
+
+                    <!-- Resultado para otros deportes -->
+                    <div *ngIf="partidoSeleccionado?.deporte !== 'Tenis'">
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label class="form-label">Resultado Local</label>
+                                <input type="number" class="form-control" formControlName="resultadoLocal" min="0">
+                            </div>
+                            <div class="col">
+                                <label class="form-label">Resultado Visitante</label>
+                                <input type="number" class="form-control" formControlName="resultadoVisitante" min="0">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="cerrarModales()" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" (click)="guardarCambios()" [disabled]="!formEditarPartido.valid">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+</div>

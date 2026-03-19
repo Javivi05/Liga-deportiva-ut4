@@ -1,0 +1,170 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+app-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.main-content {
+  flex: 1;
+}
+
+section {
+  flex: 1;
+}
+.footer-link{
+    margin-left: 10px;
+    color: white;
+    text-decoration: none;
+}
+.footer-link:hover{
+    color: aqua;
+}
+.social-icon{
+    color: white;
+    text-decoration: none;
+    display: inline-flex; /*Centramos el icono*/
+    justify-content: center;/*Centra el icono dentro del circulo*/
+    align-items: center;/*Centra el icono dentro del circulo*/
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: all 0.3s ease;/*Hace una transición suave*/
+}
+.social-icon:hover {
+  background-color: #68b5d3; 
+}
+.hero{
+    background-image: url('../src/assets/img/eslogan.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 0;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 1;
+}
+.hero-title{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: 700;
+    font-size: 50px;
+    color:deepskyblue;
+    margin-bottom: 0.5rem;
+}
+.hero-subtitle{
+    font-size: 25px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+.carrusel{
+    background-color: #f8f9fa;
+    padding: 40px 0;
+}
+.carrusel .carousel-item{
+    text-align: center;
+    min-height: 200px;
+}
+.carrusel .carousel-item.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.carrusel h5 {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.carrusel p {
+  margin-bottom: 15px;
+  color: #555;
+}
+.carousel-control-prev-icon{
+    background-color: red;
+}
+.carousel-control-next-icon{
+    background-color: red;
+}
+.imgdeporte{
+   height: 318px;
+   width: 300px !important;
+}
+.btn-inscripcion{
+    margin-top: 10px;
+    background-color: steelblue;
+    color: white;
+}
+.btn-inscripcion:hover{
+    color: aqua;
+}
+.toast{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1050;
+}
+.login-container{
+  display: flex;
+  margin-top: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.form-group{
+  margin-top: 10px;
+  margin-bottom: 1rem;
+}
+.form-group label {
+  min-width: 100px;
+  text-align: center;
+}
+.form-group input {
+  padding: 0.5rem;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.registro-container{
+  display: flex;
+  margin-top: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.registro-container .form-group{
+  margin-top: 10px;
+  margin-bottom: 1rem;
+}
+.registro-container .form-group label{
+  min-width: 100px;
+  text-align: center;
+}
+.registro-container .form-group input{
+  padding: 0.5rem;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-left: 10px;
+}
+.registro-container .form-group select {
+  padding: 0.5rem;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-left: 10px;
+}

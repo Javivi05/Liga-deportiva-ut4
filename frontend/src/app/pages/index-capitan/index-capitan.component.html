@@ -1,0 +1,58 @@
+<div class="container mt-4">
+    <h2>Panel de Usuario/Capitan</h2>
+    <p class="text-muted">Bienvenido/a, {{ usuarioActual?.usuario }}</p>
+
+    <hr>
+
+    <h4>Partidos Asignados a mi Equipo</h4>
+
+    <div *ngIf="partidosEquipo.length === 0" class="alert alert-info">
+        No tienes partidos asignados.
+    </div>
+
+    <div class="table-responsive" *ngIf="partidosEquipo.length > 0">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Jornada</th>
+                    <th>Deporte</th>
+                    <th>Local</th>
+                    <th>Visitante</th>
+                    <th>Fecha</th>
+                    <th>Ubicación</th>
+                    <th>Estado</th>
+                    <th>Resultado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let partido of partidosEquipo">
+                    <td>{{ partido.jornada }}</td>
+                    <td>{{ partido.deporte }}</td>
+                    <td>{{ partido.equipoLocal }}</td>
+                    <td>{{ partido.equipoVisitante }}</td>
+                    <td>{{ partido.fecha }}</td>
+                    <td>{{ partido.ubicacion }}</td>
+                    <td>
+                        <span class="badge" [ngClass]="{
+                            'bg-success': partido.estado === 'finalizado',
+                            'bg-warning': partido.estado === 'pendiente'
+                        }">
+                            {{ partido.estado }}
+                        </span>
+                    </td>
+                    <td>
+                        <span *ngIf="partido.resultado && partido.deporte === 'Tenis'">
+                            {{ partido.resultado }}
+                        </span>
+                        <span *ngIf="partido.resultado && partido.deporte !== 'Tenis'">
+                            {{ partido.resultado.local }} - {{ partido.resultado.visitante }}
+                        </span>
+                        <span *ngIf="!partido.resultado" class="text-muted">
+                            Sin resultado
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

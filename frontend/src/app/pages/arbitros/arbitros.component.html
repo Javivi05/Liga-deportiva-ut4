@@ -1,0 +1,35 @@
+<section id="arbitros">
+        <div class="container">
+            <h2>Arbitros</h2>
+            <div class="mb-4">
+                <input type="text" [(ngModel)] = "textoBusqueda" class="form-control" placeholder="Buscar arbitro...">
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-3 mb-4 arbitro" *ngFor="let arbitro of arbitrosFiltrados; let i = index">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="nombre-arbitro">{{arbitro.nombre}}</h4>
+                            <p><strong>Deporte:</strong> {{arbitro.deporte}}</p>
+                            <button class="btn btn-primary ver-detalles" data-bs-toggle="modal" [attr.data-bs-target]="'#modal' + i">Ver detalles</button>
+                        </div>
+                    </div>
+                    <div class="modal fade" [id]="'modal' + i" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5>{{ arbitro.nombre }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                                </div>
+                                    <div class="modal-body">
+                                        <p><strong>Nombre:</strong> {{ arbitro.nombre }}</p>
+                                        <p><strong>Edad:</strong> {{ arbitro.edad }}</p>
+                                        <p><strong>Deporte:</strong> {{ arbitro.deporte }}</p>
+                                        <p><strong>Partidos Arbitrados:</strong> {{ arbitro.partidosArbitrados }}</p>
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>      
+            </div>
+        </div>
+</section>

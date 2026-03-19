@@ -1,0 +1,195 @@
+<section id="resultados">
+        <div class="container">
+            <h2>Resultados</h2>
+                <ul class="nav nav-tabs justify-content-center mb-4" id="equiposTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="futbol-tab" data-bs-toggle="tab" data-bs-target="#futbol" type="button" role="tab">Fútbol</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="baloncesto-tab" data-bs-toggle="tab" data-bs-target="#baloncesto" type="button" role="tab">Baloncesto</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tenis-tab" data-bs-toggle="tab" data-bs-target="#tenis" type="button" role="tab">Tenis</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="balonmano-tab" data-bs-toggle="tab" data-bs-target="#balonmano" type="button" role="tab">Balonmano</button>
+                    </li>   
+                </ul>
+                <div class="tab-content" id="resultadosTabContent">
+                    <div class="tab-pane fade show active" id="futbol" role="tabpanel">
+                        <h4 class="mb-3 text-center">Jornada 1</h4>
+                        <table class="table table-striped text-center">
+                            <thead>
+                                <tr>
+                                    <th class="w-25">Local</th>
+                                    <th class="w-25">Resultado</th>
+                                    <th class="w-25">Visitante</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let partido of obtenerPorJornada(partidosFutbol, 1)">
+                                    <td>{{ partido.equipoLocal }}</td>
+                                    <td><strong>{{ formatearResultado(partido) }}</strong></td>
+                                    <td>{{ partido.equipoVisitante }}</td>
+                                </tr>
+                                <tr *ngIf="obtenerPorJornada(partidosFutbol, 1).length === 0">
+                                    <td colspan="3" class="text-muted">No hay partidos en esta jornada</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h4 class="mb-3 text-center">Jornada 2</h4>
+                        <table class="table table-striped text-center">
+                            <thead>
+                                <tr>
+                                    <th class="w-25">Local</th>
+                                    <th class="w-25">Resultado</th>
+                                    <th class="w-25">Visitante</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let partido of obtenerPorJornada(partidosFutbol, 2)">
+                                    <td>{{ partido.equipoLocal }}</td>
+                                    <td><strong>{{ formatearResultado(partido) }}</strong></td>
+                                    <td>{{ partido.equipoVisitante }}</td>
+                                </tr>
+                                <tr *ngIf="obtenerPorJornada(partidosFutbol, 2).length === 0">
+                                    <td colspan="3" class="text-muted">No hay partidos en esta jornada</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="tab-content" id="resultadosTabContent">
+                    <div class="tab-pane fade" id="baloncesto" role="tabpanel">
+                        <h4 class="mb-3 text-center">Jornada 1</h4>
+                        <table class="table table-striped text-center">
+                            <thead>
+                                <tr>
+                                    <th class="w-25">Local</th>
+                                    <th class="w-25">Resultado</th>
+                                    <th class="w-25">Visitante</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let partido of obtenerPorJornada(partidosBaloncesto, 1)">
+                                    <td>{{ partido.equipoLocal }}</td>
+                                    <td><strong>{{ formatearResultado(partido) }}</strong></td>
+                                    <td>{{ partido.equipoVisitante }}</td>
+                                </tr>
+                                <tr *ngIf="obtenerPorJornada(partidosBaloncesto, 1).length === 0">
+                                    <td colspan="3" class="text-muted">No hay partidos en esta jornada</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h4 class="mb-3 text-center">Jornada 2</h4>
+                        <table class="table table-striped text-center">
+                            <thead>
+                                <tr>
+                                    <th class="w-25">Local</th>
+                                    <th class="w-25">Resultado</th>
+                                    <th class="w-25">Visitante</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let partido of obtenerPorJornada(partidosBaloncesto, 2)">
+                                    <td>{{ partido.equipoLocal }}</td>
+                                    <td><strong>{{ formatearResultado(partido) }}</strong></td>
+                                    <td>{{ partido.equipoVisitante }}</td>
+                                </tr>
+                                <tr *ngIf="obtenerPorJornada(partidosBaloncesto, 2).length === 0">
+                                    <td colspan="3" class="text-muted">No hay partidos en esta jornada</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="tab-content" id="resultadosTabContent">
+                    <div class="tab-pane fade" id="tenis" role="tabpanel">
+                        <h4 class="mb-3 text-center">Jornada 1</h4>
+                        <table class="table table-striped text-center">
+                            <thead>
+                                <tr>
+                                    <th class="w-25">Local</th>
+                                    <th class="w-25">Resultado</th>
+                                    <th class="w-25">Visitante</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let partido of obtenerPorJornada(partidosTenis, 1)">
+                                    <td>{{ partido.equipoLocal }}</td>
+                                    <td><strong>{{ formatearResultado(partido) }}</strong></td>
+                                    <td>{{ partido.equipoVisitante }}</td>
+                                </tr>
+                                <tr *ngIf="obtenerPorJornada(partidosTenis, 1).length === 0">
+                                    <td colspan="3" class="text-muted">No hay partidos en esta jornada</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h4 class="mb-3 text-center">Jornada 2</h4>
+                        <table class="table table-striped text-center">
+                            <thead>
+                                <tr>
+                                    <th class="w-25">Local</th>
+                                    <th class="w-25">Resultado</th>
+                                    <th class="w-25">Visitante</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let partido of obtenerPorJornada(partidosTenis, 2)">
+                                    <td>{{ partido.equipoLocal }}</td>
+                                    <td><strong>{{ formatearResultado(partido) }}</strong></td>
+                                    <td>{{ partido.equipoVisitante }}</td>
+                                </tr>
+                                <tr *ngIf="obtenerPorJornada(partidosTenis, 2).length === 0">
+                                    <td colspan="3" class="text-muted">No hay partidos en esta jornada</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="tab-content" id="resultadosTabContent">
+                    <div class="tab-pane fade" id="balonmano" role="tabpanel">
+                        <h4 class="mb-3 text-center">Jornada 1</h4>
+                        <table class="table table-striped text-center">
+                            <thead>
+                                <tr>
+                                    <th class="w-25">Local</th>
+                                    <th class="w-25">Resultado</th>
+                                    <th class="w-25">Visitante</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let partido of obtenerPorJornada(partidosBalonmano, 1)">
+                                    <td>{{ partido.equipoLocal }}</td>
+                                    <td><strong>{{ formatearResultado(partido) }}</strong></td>
+                                    <td>{{ partido.equipoVisitante }}</td>
+                                </tr>
+                                <tr *ngIf="obtenerPorJornada(partidosBalonmano, 1).length === 0">
+                                    <td colspan="3" class="text-muted">No hay partidos en esta jornada</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h4 class="mb-3 text-center">Jornada 2</h4>
+                        <table class="table table-striped text-center">
+                            <thead>
+                                <tr>
+                                    <th class="w-25">Local</th>
+                                    <th class="w-25">Resultado</th>
+                                    <th class="w-25">Visitante</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let partido of obtenerPorJornada(partidosBalonmano, 2)">
+                                    <td>{{ partido.equipoLocal }}</td>
+                                    <td><strong>{{ formatearResultado(partido) }}</strong></td>
+                                    <td>{{ partido.equipoVisitante }}</td>
+                                </tr>
+                                <tr *ngIf="obtenerPorJornada(partidosBalonmano, 2).length === 0">
+                                    <td colspan="3" class="text-muted">No hay partidos en esta jornada</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+        </div>        
+</section>

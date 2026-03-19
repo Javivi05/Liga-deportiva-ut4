@@ -1,0 +1,85 @@
+<section class="hero d-flex align-items-center">
+        <div class="container text-center text-white">
+            <h1 class="hero-title">Liga Deportiva Maestre Calatrava</h1>
+            <p class="hero-subtitle">La mejor liga de la ciudad</p>
+            <a href="index.html" class="btn btn-primary">Acceso rápido</a>
+        </div>
+</section>
+<section id="noticias" class="carrusel">
+        <div id="miCarrusel" class="carousel slide">
+            <div class="carousel-inner">
+                <div class="carousel-item" *ngFor="let noticia of noticias; let i = index" [class.active]="i === 0">
+                    <h5>{{noticia.titulo}}</h5>
+                    <p>{{noticia.resumen}}</p>
+                    <button class="btn btn-primary leer-mas" (click)="abrirModal(i)">Leer mas</button>
+                </div>
+            </div>
+             <button class="carousel-control-prev" type="button" data-bs-target="#miCarrusel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#miCarrusel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+            <p id="contador" class="text-center mt-2">{{contadorTexto}}</p> 
+        </div>
+</section>
+<section id="competiciones">
+        <div class="container">
+            <h2>Nuestras Competiciones</h2>
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="card">
+                        <img src="img/futbol.jpeg" alt="">
+                        <div class="card-body">
+                            <h4>Fútbol</h4>
+                            <p>La competición de fútbol consta de 8 equipos por 14 jugadores</p>
+                            <p><strong>Fecha de inscripción:</strong> 15 de noviembre</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="card">
+                        <img src="img/baloncesto.jpeg" alt="">
+                        <div class="card-body">
+                            <h4>Baloncesto</h4>
+                            <p>La competición de fútbol consta de 8 equipos por 10 jugadores</p>
+                            <p><strong>Fecha de inscripción:</strong> 18 de noviembre</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="card">
+                        <img src="img/tenis.jpeg" alt="">
+                        <div class="card-body">
+                            <h4>Tenis</h4>
+                            <p>La competición de fútbol consta de 8 equipos por 2 jugadores</p>
+                            <p><strong>Fecha de inscripción:</strong> 12 de noviembre</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 mb-4">
+                    <div class="card">
+                        <img src="img/balonmano.jpeg" alt="">
+                        <div class="card-body">
+                            <h4>Balonmano</h4>
+                            <p>La competición de fútbol consta de 8 equipos por 14 jugadores</p>
+                            <p><strong>Fecha de inscripción:</strong> 21 de noviembre</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+<div class="modal fade" id="modalNoticia">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modalTitulo">{{modalTitulo}}</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>{{modalContenido}}</p>
+            </div>
+            </div>
+        </div>
+</div>

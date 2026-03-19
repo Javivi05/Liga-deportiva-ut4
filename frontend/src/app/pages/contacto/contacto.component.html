@@ -1,0 +1,149 @@
+<section id="contacto">
+        <div class="container">
+            <h2>Contacto</h2>
+            <h4>
+                <span>Mensaje directo</span>
+            </h4>
+            <p>Cuentanos en que podemos ayudar, indicando su correo electrónico.</p>
+            <div class="card p-4 shadow-sm">
+                <form #formContacto="ngForm" (ngSubmit)="onSubmitContacto()">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" ngModel required #nombre="ngModel">
+                    <div *ngIf="nombre.invalid && nombre.touched" class="text-danger">
+                        Rellena este campo
+                    </div> 
+                    <label for="email" class="form-label">Correo electrónico</label>
+                    <input type="email" class="form-control" id="email" name="email" ngModel required  #email="ngModel">
+                    <div *ngIf="email.invalid && email.touched" class="text-danger">
+                        Introduce un correo válido
+                    </div>
+                    <label id="mensaje" class="form-label">Mensaje</label><br>
+                    <textarea name="mensaje" placeholder="Escribe tu mensaje" class="form-control w-100" ngModel required #mensaje="ngModel"></textarea><br>
+                    <div *ngIf="mensaje.invalid && mensaje.touched" class="text-danger">
+                        Rellena este campo
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3" [disabled]="!formContacto.valid">Enviar</button>
+                </form>
+            </div>
+            <div class="d-flex justify-content-center mt-3">
+                <button class="btn-inscripcion" data-bs-toggle="modal" data-bs-target="#inscripcionModal">Iniciar inscripción</button>
+            </div>
+        </div>
+</section>
+<section id="faq" class="py-5">
+        <div class="container">
+            <h2 class="mb-4">Preguntas Frecuentes</h2>
+            
+            <div class="accordion" id="accordionFAQ" #accordionFAQ>
+                <!-- Pregunta 1 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pregunta1" aria-expanded="false" aria-controls="pregunta1">
+                            ¿Cómo me inscribo en una competición?
+                        </button>
+                    </h2>
+                    <div id="pregunta1" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                        <div class="accordion-body">
+                            Para inscribirte en una competición debes rellenar el formulario que aparece en el botón de iniciar inscripción.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pregunta2" aria-expanded="false" aria-controls="pregunta2">
+                            ¿Cuándo empiezan las competiciones?
+                        </button>
+                    </h2>
+                    <div id="pregunta2" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                        <div class="accordion-body">
+                            Las competiciones comienzan en el mes de noviembre. Las fechas específicas de cada deporte 
+                            están disponibles en la sección de Competiciones.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pregunta3" aria-expanded="false" aria-controls="pregunta3">
+                            ¿Hay algún coste de inscripción?
+                        </button>
+                    </h2>
+                    <div id="pregunta3" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                        <div class="accordion-body">
+                            La inscripción es completamente gratuita para todos los estudiantes del centro. 
+                            Solo necesitas estar matriculado en el instituto.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pregunta4" aria-expanded="false" aria-controls="pregunta4">
+                            ¿Puedo participar en más de una competición?
+                        </button>
+                    </h2>
+                    <div id="pregunta4" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                        <div class="accordion-body">
+                            Sí, puedes inscribirte en tantas competiciones como desees, siempre que los horarios no se solapen.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+<!-- Modal de inscripción -->
+<div class="modal fade" id="inscripcionModal" tabindex="-1" #inscripcionModal>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Iniciar Inscripción</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form #formInscripcion="ngForm" (ngSubmit)="onSubmitInscripcion(formInscripcion)">
+          <div class="mb-3">
+            <label for="modal-nombre" class="form-label">Nombre</label>
+            <input type="text" id="modal-nombre" class="form-control" name="nombre" ngModel required #nombre="ngModel">
+            <div *ngIf="nombre.invalid && nombre.touched" class="text-danger">
+                Rellena este campo
+            </div>
+          </div>
+          <div class="mb-3">
+                <label for="modal-apellido" class="form-label">Apellido</label>
+                <input type="text" class="form-control" id="modal-apellido" name="apellido" ngModel required #apellido="ngModel">
+                <div *ngIf="apellido.invalid && apellido.touched" class="text-danger">
+                    Rellena este campo
+                </div>
+          </div>
+          <div class="mb-3">
+                <label for="modal-edad" class="form-label">Edad</label>
+                <input type="number" class="form-control" id="modal-edad" name="edad" ngModel required  #edad="ngModel">
+                <div *ngIf="edad.invalid && edad.touched" class="text-danger">
+                    Rellena este campo
+                </div>
+          </div>
+          <div class="mb-3">
+                <label for="modal-email" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="modal-email" name="email" ngModel required #email="ngModel">
+                <div *ngIf="email.invalid && email.touched" class="text-danger">
+                    Introduce un correo válido
+                </div>
+          </div>
+        <button type="submit" class="btn btn-primary">Reservar</button>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="mitoast" #mitoast>
+  <div class="toast-body">
+    Tu inscripción ha sido enviada con éxito.
+  </div>
+</div>
