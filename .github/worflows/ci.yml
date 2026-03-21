@@ -1,0 +1,88 @@
+name: CI - Liga Deportiva
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  tests-laravel:
+    name: Tests Laravel
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, sqlite3
+
+      - name: Instalar dependencias Laravel
+        working-directory: backend
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Copiar archivo .env
+        working-directory: backend
+        run: cp .env.example .env
+
+      - name: Generar clave de aplicación
+        working-directory: backend
+        run: php artisan key:generate
+
+      - name: Ejecutar migraciones
+        working-directory: backend
+        run: php artisan migrate --env=testing --force
+
+      - name: Ejecutar tests Laravel
+        working-directory: backend
+        run: php artisan test
+
+  tests-angular:
+    name: Tests Angular
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Instalar dependencias Angular
+        working-directory: frontend
+        run: npm install
+
+      - name: Ejecutar tests Angular
+        working-directory: frontend
+        run: npx ng test --watch=false --browsers=ChromeHeadless
+
+  tests-cypress:
+    name: Tests E2E Cypress
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Instalar dependencias Angular
+        working-directory: frontend
+        run: npm install
+
+      - name: Construir Angular
+        working-directory: frontend
+        run: npx ng build
+
+      - name: Ejecutar tests Cypress
+        uses: cypress-io/github-action@v6
+        with:
+          working-directory: frontend
+          start: npx ng serve
+          wait-on: 'http://localhost:4200'
