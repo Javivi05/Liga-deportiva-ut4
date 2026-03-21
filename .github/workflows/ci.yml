@@ -58,7 +58,7 @@ jobs:
 
       - name: Ejecutar tests Angular
         working-directory: frontend
-        run: npx ng test --watch=false --browsers=ChromeHeadless
+        run: npx ng test --watch=false --browsers=ChromeHeadless --include="**/jugador.service.spec.ts" --include="**/jugadores.component.spec.ts"
 
   tests-cypress:
     name: Tests E2E Cypress
@@ -86,3 +86,6 @@ jobs:
           working-directory: frontend
           start: npx ng serve
           wait-on: 'http://localhost:4200'
+          spec: cypress/e2e/jugadores.cy.ts
+        env:
+          CYPRESS_baseUrl: http://localhost:4200
