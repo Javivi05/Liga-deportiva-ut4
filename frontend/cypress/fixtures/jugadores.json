@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "nombre": "Mario Gil",
+    "posicion": "Delantero",
+    "dorsal": 9,
+    "club_id": 1
+  },
+  {
+    "id": 2,
+    "nombre": "Luis Martínez",
+    "posicion": "Portero",
+    "dorsal": 1,
+    "club_id": 1
+  },
+  {
+    "id": 3,
+    "nombre": "Pedro Sánchez",
+    "posicion": "Defensa",
+    "dorsal": 5,
+    "club_id": 2
+  }
+]
