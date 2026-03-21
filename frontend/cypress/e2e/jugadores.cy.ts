@@ -1,6 +1,7 @@
 describe('Jugadores E2E', () => {
 
   beforeEach(() => {
+    cy.intercept('GET', 'http://localhost:8000/api/jugadores', { fixture: 'jugadores.json' }).as('getJugadores');
     cy.visit('http://localhost:4200');
   });
 
@@ -16,11 +17,13 @@ describe('Jugadores E2E', () => {
 
   it('muestra el listado de jugadores', () => {
     cy.visit('http://localhost:4200/jugadores');
+    cy.wait('@getJugadores');
     cy.get('.jugador').should('have.length.greaterThan', 0);
   });
 
   it('filtra jugadores por nombre', () => {
     cy.visit('http://localhost:4200/jugadores');
+    cy.wait('@getJugadores');
     cy.get('input[placeholder="Buscar jugador..."]').type('Mario');
     cy.get('.jugador').each(jugador => {
       cy.wrap(jugador).contains('Mario');
