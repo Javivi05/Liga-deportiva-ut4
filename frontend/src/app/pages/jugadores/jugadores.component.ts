@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { JugadorService, Jugador } from '../../services/jugador.service';
 
 @Component({
   selector: 'app-jugadores',
@@ -6,27 +7,40 @@ import { Component } from '@angular/core';
   templateUrl: './jugadores.component.html',
   styleUrl: './jugadores.component.css'
 })
-export class JugadoresComponent {
+export class JugadoresComponent implements OnInit {
 
-   jugadores  = [
-    {nombre: 'Juan Pérez', edad: 14, deporte: 'Fútbol', equipo: 'Los Tigres'},
-    {nombre: 'Marcus White', edad: 16, deporte: 'Baloncesto', equipo: 'Panteras BC'},
-    {nombre: 'Laura Sánchez' , edad: 15, deporte: 'Tenis', equipo: 'Tennis Club'},
-    {nombre: 'Jorge Mendoza' , edad: 12, deporte: 'Balonmano', equipo: 'Gladiadores BM'},
-    {nombre: 'Michael Davis' , edad: 13, deporte: 'Baloncesto', equipo: 'Dragones Basketball'},
-    {nombre: 'Elena Rodríguez' , edad: 15, deporte: 'Tenis', equipo: 'Raquetas de Oro'},
-    {nombre: 'Mario Gil' , edad: 14, deporte: 'Fútbol', equipo: 'Leones del Sur'},
-    {nombre: 'Álvaro Cruz' , edad: 16, deporte: 'Balonmano', equipo: 'Titanes Handball'}
-   ]
-   textoBusqueda = '';
-   get jugadoresFiltrados() {
-    // Si el texto está vacío, devuelve todos
-    if(this.textoBusqueda==''){
-      return this.jugadores;
-    } else{
-      // Si no, filtra el array usando .filter() y dentro del filter, verificar si el nombre.toLowerCase() incluye textoBusqueda.toLowerCase()
-        return this.jugadores.filter(jugador => jugador.nombre.toLowerCase().includes(this.textoBusqueda.toLowerCase()));
-    }
+  jugadores: Jugador[] = [];
+  textoBusqueda = '';
+  cargando = false;
+  error = '';
+
+  constructor(private jugadorService: JugadorService) {}
+
+  ngOnInit(): void {
+    this.cargarJugadores();
   }
 
+  cargarJugadores(): void {
+    this.cargando = true;
+    this.jugadorService.getJugadores().subscribe({
+      next: (data) => {
+        this.jugadores = data;
+        this.cargando = false;
+      },
+      error: (err) => {
+        this.error = 'Error al cargar los jugadores';
+        this.cargando = false;
+      }
+    });
+  }
+
+  get jugadoresFiltrados(): Jugador[] {
+    if (this.textoBusqueda === '') {
+      return this.jugadores;
+    } else {
+      return this.jugadores.filter(jugador =>
+        jugador.nombre.toLowerCase().includes(this.textoBusqueda.toLowerCase())
+      );
+    }
+  }
 }

@@ -1,35 +1,43 @@
 <section id="jugadores">
-        <div class="container">
-            <h2>Jugadores</h2>
-            <div class="mb-4">
-                <input type="text" [(ngModel)] = "textoBusqueda" class="form-control" placeholder="Buscar jugador...">
-            </div>
-            <div class="row g-4">
-                <div class="col-12 col-md-6 col-lg-3 mb-4 jugador" *ngFor="let jugador of jugadoresFiltrados; let i = index">
-                    <div class="card">
-                        <div class="card-body">
-                            <h4 class="nombre-jugador">{{ jugador.nombre }}</h4>
-                            <p><strong>Deporte:</strong> {{ jugador.deporte }}</p>
-                            <button class="btn btn-primary ver-detalles" data-bs-toggle="modal" [attr.data-bs-target]="'#modal' + i">Ver detalles</button>
-                        </div>
+    <div class="container">
+        <h2>Jugadores</h2>
+        <div class="mb-4">
+            <input type="text" [(ngModel)]="textoBusqueda" class="form-control" placeholder="Buscar jugador...">
+        </div>
+
+        <div *ngIf="cargando" class="text-center">
+            <p>Cargando jugadores...</p>
+        </div>
+
+        <div *ngIf="error" class="alert alert-danger">
+            {{ error }}
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-3 mb-4 jugador" *ngFor="let jugador of jugadoresFiltrados; let i = index">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="nombre-jugador">{{ jugador.nombre }}</h4>
+                        <p><strong>Posición:</strong> {{ jugador.posicion }}</p>
+                        <button class="btn btn-primary ver-detalles" data-bs-toggle="modal" [attr.data-bs-target]="'#modal' + i">Ver detalles</button>
                     </div>
-                     <div class="modal fade" [id]="'modal' + i" tabindex="-1" aria-hidden="true">
-                        <div class="modal-dialog">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5>{{ jugador.nombre }}</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                                </div>
-                                    <div class="modal-body">
-                                        <p><strong>Nombre:</strong> {{ jugador.nombre }}</p>
-                                        <p><strong>Edad:</strong> {{ jugador.edad }}</p>
-                                        <p><strong>Deporte:</strong> {{ jugador.deporte }}</p>
-                                        <p><strong>Equipo:</strong> {{ jugador.equipo }}</p>
-                                    </div>
+                </div>
+                <div class="modal fade" [id]="'modal' + i" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5>{{ jugador.nombre }}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p><strong>Nombre:</strong> {{ jugador.nombre }}</p>
+                                <p><strong>Posición:</strong> {{ jugador.posicion }}</p>
+                                <p><strong>Dorsal:</strong> {{ jugador.dorsal }}</p>
                             </div>
                         </div>
                     </div>
-                </div>   
+                </div>
             </div>
         </div>
+    </div>
 </section>
