@@ -33,7 +33,7 @@ describe('JugadoresComponent', () => {
 
   it('should create', () => {
     fixture.detectChanges();
-    const req = httpMock.expectOne('http://localhost:8000/api/jugadores');
+    const req = httpMock.expectOne('http://localhost:8080/api/jugadores');
     req.flush(jugadoresMock);
     expect(component).toBeTruthy();
   });
@@ -41,7 +41,7 @@ describe('JugadoresComponent', () => {
   it('should cargar jugadores al iniciar', () => {
     fixture.detectChanges();
 
-    const req = httpMock.expectOne('http://localhost:8000/api/jugadores');
+    const req = httpMock.expectOne('http://localhost:8080/api/jugadores');
     expect(req.request.method).toBe('GET');
     req.flush(jugadoresMock);
 
@@ -52,7 +52,7 @@ describe('JugadoresComponent', () => {
   it('should filtrar jugadores por nombre', () => {
     fixture.detectChanges();
 
-    const req = httpMock.expectOne('http://localhost:8000/api/jugadores');
+    const req = httpMock.expectOne('http://localhost:8080/api/jugadores');
     req.flush(jugadoresMock);
 
     component.textoBusqueda = 'Carlos';
@@ -63,7 +63,7 @@ describe('JugadoresComponent', () => {
   it('should mostrar todos los jugadores si la busqueda esta vacia', () => {
     fixture.detectChanges();
 
-    const req = httpMock.expectOne('http://localhost:8000/api/jugadores');
+    const req = httpMock.expectOne('http://localhost:8080/api/jugadores');
     req.flush(jugadoresMock);
 
     component.textoBusqueda = '';
@@ -73,7 +73,7 @@ describe('JugadoresComponent', () => {
   it('should manejar error al cargar jugadores', () => {
     fixture.detectChanges();
 
-    const req = httpMock.expectOne('http://localhost:8000/api/jugadores');
+    const req = httpMock.expectOne('http://localhost:8080/api/jugadores');
     req.flush('Error del servidor', { status: 500, statusText: 'Server Error' });
 
     expect(component.error).toBe('Error al cargar los jugadores');

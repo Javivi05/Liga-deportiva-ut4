@@ -6,7 +6,7 @@ describe('JugadorService', () => {
   let service: JugadorService;
   let httpMock: HttpTestingController;
 
-  const apiUrl = 'http://localhost:8000/api/jugadores';
+  const apiUrl = 'http://localhost:8080/api/jugadores';
 
   const jugadoresMock: Jugador[] = [
     { id: 1, nombre: 'Carlos García', posicion: 'Delantero', dorsal: 9, club_id: 1 },

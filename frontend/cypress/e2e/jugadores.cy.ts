@@ -1,7 +1,7 @@
 describe('Jugadores E2E', () => {
 
   beforeEach(() => {
-    cy.intercept('GET', 'http://localhost:8000/api/jugadores', { fixture: 'jugadores.json' }).as('getJugadores');
+    cy.intercept('GET', 'http://localhost:8080/api/jugadores', { fixture: 'jugadores.json' }).as('getJugadores');
     cy.visit('http://localhost:4200');
   });
 
